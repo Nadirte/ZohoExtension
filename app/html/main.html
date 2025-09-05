@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Zoho CRM Widget - OAuth Dashboard</title>
+	<link rel="stylesheet" href="../css/style.css">
+	<script src="../js/lib/ZohoEmbededAppSDK.min.js"></script>
+	<script src="../js/custom.js"></script>
+	<script src="../js/jquery-min.js"></script>
+</head>
+<body>
+	<div class="dashboard-container">
+		<div class="header">
+			<h1>🚀 Zoho CRM OAuth Dashboard</h1>
+			<p>Enhanced Session Management & API Integration</p>
+		</div>
+		
+		<div class="controls">
+			<button class="btn" onclick="startOAuth()">
+				<span class="icon">🔐</span>Start OAuth Flow
+			</button>
+			<button class="btn" onclick="checkSession()">
+				<span class="icon">🔍</span>Check Session
+			</button>
+			<button class="btn" onclick="getAccessToken()">
+				<span class="icon">🔑</span>Get Access Token
+			</button>
+			<button class="btn" onclick="testAuthenticatedAPI()">
+				<span class="icon">📡</span>Test API Call
+			</button>
+		</div>
+		
+		<div class="main-grid">
+			<div class="user-column">
+			<div class="section-title">� User Information</div>
+			<div id="userInfo" class="data-display">
+				<div class="empty-state">� User data will appear here after authentication</div>
+			</div>
+			
+			<div class="section-title">� Record Information</div>
+			<div id="recordInfo" class="data-display">
+				<div class="empty-state">📁 Record data will appear here when available</div>
+			</div>
+			
+			<div class="section-title">� Access Token Info</div>
+			<div id="tokenInfo" class="data-display">
+				<div class="empty-state">� Token information will appear here after authentication</div>
+			</div>
+			
+			<div class="section-title">📊 Session Status</div>
+			<div id="sessionStatus" class="status-display">
+				<div class="empty-state">� Checking authentication status...</div>
+			</div>
+			
+			<div class="section-title">� Session Details</div>
+			<div id="sessionData" class="data-display">
+				<div class="empty-state">⏳ Session data will appear here after authentication</div>
+			</div>
+		</div>
+		
+		<div class="iframe-column">
+			<div class="section-title">🌐 Retreva Website</div>
+			<iframe 
+				src="https://fetch.retreva.com/" 
+				class="retreva-iframe"
+				title="Retreva Website"
+				sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+				loading="lazy">
+			</iframe>
+		</div>
+	</div>
+	</div>
+	
+	<script type="text/javascript">
+		$(document).ready(function(){
+			console.log("[Nadir] Page ready, initializing...");
+			initializeWidget();
+			// Small delay to ensure page is fully loaded
+			setTimeout(() => {
+				checkSession();
+			}, 500);
+		});
+	</script>
+</body>
+</html>
