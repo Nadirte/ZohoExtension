@@ -11,62 +11,25 @@
 </head>
 <body>
 	<div class="dashboard-container">
-		<div class="header">
-			<h1>🚀 Zoho CRM OAuth Dashboard</h1>
-			<p>Enhanced Session Management & API Integration</p>
-		</div>
-		
-		<div class="controls">
-			<button class="btn" onclick="startOAuth()">
-				<span class="icon">🔐</span>Start OAuth Flow
-			</button>
-			<button class="btn" onclick="checkSession()">
-				<span class="icon">🔍</span>Check Session
-			</button>
-			<button class="btn" onclick="getAccessToken()">
-				<span class="icon">🔑</span>Get Access Token
-			</button>
-			<button class="btn" onclick="testAuthenticatedAPI()">
-				<span class="icon">📡</span>Test API Call
-			</button>
-		</div>
 		
 		<div class="main-grid">
 			<div class="user-column">
-			<div class="section-title">� User Information</div>
+			<div class="section-title">👤 User Information</div>
 			<div id="userInfo" class="data-display">
-				<div class="empty-state">� User data will appear here after authentication</div>
-			</div>
-			
-			<div class="section-title">� Record Information</div>
-			<div id="recordInfo" class="data-display">
-				<div class="empty-state">📁 Record data will appear here when available</div>
-			</div>
-			
-			<div class="section-title">� Access Token Info</div>
-			<div id="tokenInfo" class="data-display">
-				<div class="empty-state">� Token information will appear here after authentication</div>
-			</div>
-			
-			<div class="section-title">📊 Session Status</div>
-			<div id="sessionStatus" class="status-display">
-				<div class="empty-state">� Checking authentication status...</div>
-			</div>
-			
-			<div class="section-title">� Session Details</div>
-			<div id="sessionData" class="data-display">
-				<div class="empty-state">⏳ Session data will appear here after authentication</div>
+				<div class="empty-state">👤 User data will appear here after authentication</div>
 			</div>
 		</div>
 		
 		<div class="iframe-column">
 			<div class="section-title">🌐 Retreva Website</div>
 			<iframe 
-				src="https://fetch.retreva.com/" 
+				id="retrevaIframe"
+				src="http://localhost:5173" 
 				class="retreva-iframe"
 				title="Retreva Website"
-				sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
-				loading="lazy">
+				sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-storage-access-by-user-activation"
+				loading="lazy"
+				allow="cross-origin-isolated">
 			</iframe>
 		</div>
 	</div>
@@ -74,12 +37,8 @@
 	
 	<script type="text/javascript">
 		$(document).ready(function(){
-			console.log("[Nadir] Page ready, initializing...");
+			console.log("[Retreva] Page ready, initializing...");
 			initializeWidget();
-			// Small delay to ensure page is fully loaded
-			setTimeout(() => {
-				checkSession();
-			}, 500);
 		});
 	</script>
 </body>
